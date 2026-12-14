@@ -143,38 +143,39 @@ cd build/python
 PYTHONPATH=/path/to/build/python:/path/to/python:$PYTHONPATH python3 ../python/qa_sym_enc_test_vectors.py
 ```
 
-## Latest Test Results (2026-06-03)
+## Latest Test Results (2026-12-14)
 
 **Environment**
 
 | Item | Value |
 |------|-------|
-| Date | 2026-06-03 |
+| Date | 2026-12-14 |
 | Build type | Release |
 | OpenSSL (CMake) | 3.0.13 (`find_package(OpenSSL 3.0 REQUIRED)`) |
 | Link target | `OpenSSL::Crypto` |
-| GNU Radio | 3.10 (system install) |
-| Compiler | GCC (default on build host) |
+| GNU Radio | 3.11.0git (`/usr/local`) |
+| Compiler | GCC 13.3.0 |
+| Python (QA) | `/usr/bin/python3` 3.12.3 |
 
-**Build**: success — `cmake --build . -j$(nproc)` completed with no errors after OpenSSL 3.x cleanup (removed deprecated `ERR_load_*`, `OpenSSL_add_all_*`, `OPENSSL_config` from `hash_impl.cc` and `sym_ciph_desc.cc`).
+**Build**: success — `cmake --build . -j$(nproc)` completed with no errors.
 
 **CTest summary** (`ctest --output-on-failure`):
 
 ```
 100% tests passed, 0 tests failed out of 8
-Total Test time (real) = 1.66 sec
+Total Test time (real) = 1.87 sec
 ```
 
 | # | Test | Result | Time |
 |---|------|--------|------|
 | 1 | test_crypto | Passed | 0.00 s |
-| 2 | qa_sym_enc_tagged_bb | Passed | 0.16 s |
-| 3 | qa_sym_dec_tagged_bb | Passed | 0.13 s |
-| 4 | qa_sym_enc | Passed | 0.33 s |
-| 5 | qa_sym_dec | Passed | 0.12 s |
-| 6 | qa_hash | Passed | 0.23 s |
-| 7 | qa_auth_enc_aes_gcm | Passed | 0.13 s |
-| 8 | qa_sym_enc_test_vectors | Passed | 0.55 s |
+| 2 | qa_sym_enc_tagged_bb | Passed | 0.18 s |
+| 3 | qa_sym_dec_tagged_bb | Passed | 0.16 s |
+| 4 | qa_sym_enc | Passed | 0.36 s |
+| 5 | qa_sym_dec | Passed | 0.16 s |
+| 6 | qa_hash | Passed | 0.26 s |
+| 7 | qa_auth_enc_aes_gcm | Passed | 0.16 s |
+| 8 | qa_sym_enc_test_vectors | Passed | 0.58 s |
 
 **C++ unit test** (`test_crypto`): PASS — exercises library linkage and core block construction with OpenSSL 3.
 
@@ -211,7 +212,7 @@ The following issues were resolved to ensure all tests pass:
 4. **Python 3 Compatibility**: Updated all Python tests for Python 3 (byte literals, print functions)
 5. **GNU Radio API Changes**: Updated tests to work with modern GNU Radio versions that moved `tagged_stream_to_pdu` to the `pdu` module
 
-All 8 tests pass successfully (verified 2026-06-03):
+All 8 tests pass successfully (verified 2026-12-14):
 - test_crypto (C++ unit test)
 - qa_sym_enc_tagged_bb
 - qa_sym_dec_tagged_bb

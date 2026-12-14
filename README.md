@@ -7,7 +7,7 @@ This code has not been reviewed by professional coders, it is a large task. If t
 
 **Status**: This branch (**master**) is the **GNU Radio 3.10** out-of-tree module. It requires **OpenSSL 3.0 or newer**; legacy initialization (`ERR_load_*`, `OpenSSL_add_all_*`, `OPENSSL_config`) has been removed because OpenSSL 3 auto-loads algorithms and error strings.
 
-**Testing** (last verified **2026-06-03**):
+**Testing** (last verified **2026-12-14**):
 - All **8/8** CTest targets pass on this branch (`ctest --output-on-failure`)
 - Build uses **OpenSSL 3.0.13**, linking **`OpenSSL::Crypto`**
 
